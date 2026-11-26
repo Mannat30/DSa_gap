@@ -1,0 +1,158 @@
+1.Climbing stairs n=0 return 1 and n= 1return 1 bcoz these is one way for stairs 0 and 1.
+2.class Solution {
+    public int hIndex(int[] citations) {
+        Arrays.sort(citations);
+
+        int n = citations.length;
+
+        for (int i = 0; i < n; i++) {
+            int h = n - i;
+
+            if (citations[i] >= h) {
+                return h;
+            }
+        }
+
+        return 0;
+    }
+}
+3.Yaad rakhna: Tumhara HashMap aur loop bilkul sahi hain. Sirf condition ko val < next karna hai aur else mein sum += val karna hai.=>Integer to Roman
+
+4.add two Binary mai => modulo mai sum and carry ko 2 se krna hai ,phir 10 se nhi krna
+
+5. learn the 5. More Optimal Approach: Brian Kernighan's Algorithm for find the no of 1 bits =>  class Solution {
+    public int hammingWeight(int n) {
+        int count=0;
+        while(n>0){
+            n=n&(n-1);
+            count++;
+        }
+        return count;
+    }
+}
+
+6.Also do reverse bits
+
+7.Bit Manipulation => (n & 1) == 1  // Odd
+(n & 1) == 0  // Even
+
+8.  Remove rightmost set bit
+n = n & (n-1);
+9.- Odd total elements: median is the maximum element on the left side.
+- Even total elements: median is the average of the maximum left element and minimum right element.
+if(l1 <= r2 && r1 <= l2)
+
+10.Learn communicating server
+11.learn row and column counting approach
+12.
+int n = nums.length;
+
+for (int i = 0; i < n; i++) {
+
+    for (int j = i; j < n; j++) {
+
+        // Subarray is from index i to j
+
+    }
+}
+13.Learn the alice and bob games with dp..
+
+14. no of subarray with odd sum=> Odd - Even = Odd
+
+
+
+Even - Odd = Odd
+
+
+
+Odd - Odd = Even
+
+
+
+Even - Even = Even using optimal soln ,not brute force.
+
+15.Lean prefix product technqieu,stack give tle
+
+16.learn the gcd and lcm from find subarray ,and perform any operation inside of subarray=> Variable	Initial value	Update
+g	0	gcd(g, arr[j])
+l	1	(l / gcd(l, arr[j])) * arr[j]
+
+17.Why turn % 2 == 1?
+- Odd number of successful moves → Alice made the last move.
+- Even number of successful moves → Bob made the last move. in stone removal game count turns
+
+18.1.Climbing stairs n=0 return 1 and n= 1return 1 bcoz these is one way for stairs 0 and 1.
+
+2.Overlapping intervals**=> if (interval1[1] >= interval2[0] &&**
+    interval2[1] >= interval1[0]) {
+    // overlap
+        o(n2)  = for o(nlongn)  use the TWO POINTER APPRAOCH
+
+3. -'0 => do for convert string interger into real digit
+  -'a'=> do for character alphabet digit like a=1 and b=2
+  -'A => for capital letter char
+   26-(s.charAt(i)-'a)=> it will give reverse alphabet number like a=26
+
+ 4. if question say 1 based indexing multiply then loop you can start from 1 but java indexing start from 0 so do i+1.
+5.In stack question of minimum insertion=> this block is must for all f (close == 1) {
+                    req++; // Need 1 missing ')' to complete '))'
+                    if (st.isEmpty()) {
+                        req++; // Need 1 missing '('
+                    } else {
+                        st.pop(); // Pair with existing '('
+                    }
+                    close = 0;
+                }
+
+6.Key takeaway: When a problem uses 1-based indices but Java arrays use 0-based indexing, use nums[i - 1].
+
+7. 2913 leetcode
+
+8.Palindrom no logic =>  while(x>0){
+            int digit=x%10;
+            rev=rev*10+digit;
+            x=x/10;
+        }
+9.Travinling zero=>  while(n>0){
+            n=n/5;
+            count+=n;
+        }
+10 .Method	Takes
+next()	One word
+nextLine()	Entire line/sentence
+
+11.Take input of Array String =>  int n = sc.nextInt();
+        String[] strs = new String[n];
+
+        for (int i = 0; i < n; i++) {
+            strs[i] = sc.next();
+        }
+
+12.Agar Array ka size nhi pta aur array return krna hai toh =>    return Arrays.copyOf(arr,i); like intersection
+
+13.Jumbled vgara mai 2 value ek saath adjacent fetch nhi krte=>  Key pattern to remember: whenever you're comparing adjacent digits, don't extract two digits and move on. Extract one digit, compare it with the previous digit, then update prev. =>  import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int prev = n % 10;
+        n = n / 10;
+
+        while (n > 0) {
+            int curr = n % 10;
+            n = n / 10;
+
+            if (Math.abs(curr - prev) > 1) {
+                System.out.print("Not Jumbled");
+                return;
+            }
+
+            prev = curr;
+        }
+
+        System.out.print("Jumbled");
+    }
+}
